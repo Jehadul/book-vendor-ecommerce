@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Vendor - Online Book Store</title>
+    <meta name="decorator" content="/WEB-INF/decorators/default-layout.html" />
+</head>
+<body>
+    <div class="hero-section">
+        <h1>Welcome to Book Vendor</h1>
+        <p>Your one-stop shop for all books</p>
+        <a th:href="@{/user/books}" class="btn btn-primary">Browse Books</a>
+    </div>
+    
+    <div class="search-section">
+        <form th:action="@{/}" method="get">
+            <input type="text" name="search" placeholder="Search for books..." th:value="${search}">
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+    </div>
+    
+    <div class="featured-books">
+        <h2>Featured Books</h2>
+        <div class="book-list">
+            <div th:each="book : ${books}" class="book-card">
+                <img th:src="${book.imageUrl}" alt="Book Cover">
+                <h3 th:text="${book.title}">Book Title</h3>
+                <p th:text="${book.author}">Author</p>
+                <p th:text="${'$' + #numbers.formatDecimal(book.price, 1, 2)}">Price</p>
+                <a th:href="@{/user/books/{id}(id=${book.id})}" class="btn btn-secondary">View Details</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

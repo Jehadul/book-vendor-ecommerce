@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <meta name="decorator" content="/WEB-INF/decorators/admin-layout.html" />
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Books</h3>
+            <p th:text="${#lists.size(books)}">0</p>
+        </div>
+    </div>
+    
+    <div class="actions">
+        <a th:href="@{/admin/books}" class="btn btn-primary">Manage Books</a>
+        <a th:href="@{/admin/books/add}" class="btn btn-success">Add New Book</a>
+    </div>
+    
+    <div class="recent-books">
+        <h2>Recently Added Books</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td th:text="${'$' + #numbers.formatDecimal(book.price, 1, 2)}"></td>
+                    <td>
+                        <a th:href="@{/admin/books/delete/{id}(id=${book.id})}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
